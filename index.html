@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Income Doubler</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f4f4f9;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 300px;
+        }
+        input {
+            width: 80%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+            color: #333;
+        }
+        .success-text {
+            color: #28a745;
+            font-size: 1.2rem;
+            display: block;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Income Doubler</h2>
+    <input type="number" id="incomeInput" placeholder="Enter your income">
+    <br>
+    <button onclick="doubleMoney()">Submit</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    function doubleMoney() {
+        // Get the value from the input field
+        const income = document.getElementById('incomeInput').value;
+        const resultDiv = document.getElementById('result');
+
+        // Check if the input is a valid number
+        if (income === "" || income < 0) {
+            resultDiv.innerHTML = "Please enter a valid amount.";
+            return;
+        }
+
+        // Perform the calculation
+        const doubledAmount = income * 2;
+
+        // Update the UI to show success and the new total
+        resultDiv.innerHTML = `
+            <span class="success-text">Success!</span>
+            Your doubled income is: $${doubledAmount.toLocaleString()}
+        `;
+    }
+</script>
+
+</body>
+</html>
